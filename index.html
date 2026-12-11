@@ -1,0 +1,274 @@
+<!DOCTYPE html> <!--  Tipo do documento  -->
+
+<html lang="pt-BR"> <!--  Idioma  -->
+
+<head>
+
+    <meta charset="UTF-8"> <!--  Caracteres Especiais - Formato  -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GAMES TDS 262N</title> <!--  Título na aba do navegador  -->
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <header> <!--  Cabeçalho: Apresenta identidade do site  -->
+
+        <h1> 🕹️ GAMES DOS DEVS DA 262N </h1>
+
+        <h2> Senac São Leopoldo | Tecnologia </h2>
+
+    </header>
+
+    <main> <!--  Conteúdo Principal  -->
+
+        <h2> Jogos no precinho pra vc! 🚀</h2>
+
+        <section class="catalogo">
+
+            <!-- 
+            Cada article representa um produto.
+            Class: Permite aplicar o estilo do css (referência).
+            Src: Indica o caminho da imagem (fonte).
+            Alt: Descreva a imagem.
+            Onclick: Executa uma função JS ao clicar. 
+            Id: Identifica um elemento único no HTML.
+            -->
+
+            <!--  Produto 1: Índice 0  -->
+
+            <article class="produto">
+
+                <img src="Imagens/Little Nightmares 2.png" alt="Little Nightmares 2">
+
+                <h3>Little Nightmares 2</h3>
+
+                <p class="preço">R$ 130,47</p>
+
+                <!--  Controle para alterar a quantidade do produto  -->
+
+                <div class="quantidade">
+
+                    <!--  Remove uma unidade do jogo  -->
+
+                    <button onclick="removerJogo(0)">-</button>
+
+                    <!--  Quantidade atualizada pelo JS  -->
+
+                    <span id="qtd0">0</span>
+
+                    <!--  Adiciona uma unidade do jogo  -->
+
+                    <button onclick="adicionarJogo(0)">+</button>
+
+                </div>
+
+            </article>
+
+            <!--  Terminou produto 1  -->
+
+            <!--  Produto 2: Índice 1  -->  
+
+            <article class="produto">
+
+                <img src="Imagens/Resident Evill Village.png" alt="Resident Evill Village">
+
+                <h3>Resident Evill Village</h3>
+
+                <p class="preço">R$ 178,97</p>
+
+                <!--  Controle para alterar a quantidade do produto  -->
+
+                <div class="quantidade">
+
+                    <!--  Remove uma unidade do jogo  -->
+
+                    <button onclick="removerJogo(1)">-</button>
+
+                    <!--  Quantidade atualizada pelo JS  -->
+
+                    <span id="qtd1">0</span>
+
+                    <!--  Adiciona uma unidade do jogo  -->
+
+                    <button onclick="adicionarJogo(1)">+</button>
+
+                </div>
+
+            </article>
+
+            <!--  Terminou produto 2  -->
+
+            <!--  Produto 3: Índice 2  -->
+
+            <article class="produto">
+
+                <img src="Imagens/Silent Hill 2.png" alt="Silent Hill 2">
+
+                <h3>Silent Hill 2</h3>
+
+                <p class="preço">R$ 78,98</p>
+
+                <!--  Controle para alterar a quantidade do produto  -->
+
+                <div class="quantidade">
+
+                    <!--  Remove uma unidade do jogo  -->
+
+                    <button onclick="removerJogo(2)">-</button>
+
+                    <!--  Quantidade atualizada pelo JS  -->
+
+                    <span id="qtd2">0</span>
+
+                    <!--  Adiciona uma unidade do jogo  -->
+
+                    <button onclick="adicionarJogo(2)">+</button>
+
+                </div>
+
+            </article>
+
+            <!--  Terminou produto 3  -->
+
+            <!--  Produto 4: Índice 3  -->
+
+            <article class="produto">
+
+                <img src="Imagens/Minecraft.png" alt="Minecraft">
+
+                <h3>Minecraft</h3>
+
+                <p class="preço">R$ 150,65</p>
+
+                <!--  Controle para alterar a quantidade do produto  -->
+
+                <div class="quantidade">
+
+                    <!--  Remove uma unidade do jogo  -->
+
+                    <button onclick="removerJogo(3)">-</button>
+
+                    <!--  Quantidade atualizada pelo JS  -->
+
+                    <span id="qtd3">0</span>
+
+                    <!--  Adiciona uma unidade do jogo  -->
+
+                    <button onclick="adicionarJogo(3)">+</button>
+
+                </div>
+
+            </article>
+
+            <!--  Terminou produto 4  -->
+
+            <!--  Produto 5: Índice 4  -->
+
+            <article class="produto">
+
+                <img src="Imagens/Demons Souls.png" alt="Demons Souls">
+
+                <h3>Demons Souls</h3>
+
+                <p class="preço">R$ 98,64</p>
+
+                <!--  Controle para alterar a quantidade do produto  -->
+
+                <div class="quantidade">
+
+                    <!--  Remove uma unidade do jogo  -->
+
+                    <button onclick="removerJogo(4)">-</button>
+
+                    <!--  Quantidade atualizada pelo JS  -->
+
+                    <span id="qtd4">0</span>
+
+                    <!--  Adiciona uma unidade do jogo  -->
+
+                    <button onclick="adicionarJogo(4)">+</button>
+
+                </div>
+
+            </article>
+
+            <!--  Terminou produto 5  -->
+
+        </section>
+
+        <!--  Carrinho de Compras  -->
+
+        <section class="carrinho">
+
+            <h1>🛒 Carrinho de Compras</h1>
+
+            <!--  Lista preenchida pelo JS com os jogos selicionados  -->
+
+            <ul id="lista"></ul>
+
+            <!--  Campo para digitar o cupom de desconto  -->
+
+            <label for="cupom"> Cupom promocional (DEV10)</label>
+
+            <!--  Oninput executa a função sempre que o usuário digita  -->
+
+            <input id="cupom" type="text" oninput="atualizarTela()" placeholder="Digite o cupom parça">
+
+            <!--  Exiba a mensagem de validação do cupom  -->
+
+            <p id="avisoCupom"></p>
+
+            <!--  Seleção da forma de pagamento  -->
+
+            <label for="pagamento"> Forma de pagamento</label>
+
+            <!--  Onchange  executa a função quando a opção é alternada  -->
+
+            <select id="pagamento" onchange="atualizarTela()">
+
+                <option value="pix"> Pix (30% de desconto) </option>
+
+                <option value="crédito"> Cartão de Crédito </option>
+
+                <option value="débito"> Cartão de Débito </option>
+
+            </select>
+
+            <!--  Valores calculados e atualizados pelo JS  -->
+
+            <p> Subtotal: <strong id="subtotal"></strong> </p>
+
+            <p> Desconto: <strong id="desconto"></strong> </p>
+
+            <p class="total"> Total: <strong id="total"></strong> </p>
+
+            <p id="mensagem"></p>
+
+            <!--  Executa a função para finalizar a compra  -->
+
+            <button onclick="finalizarCompra()"> Finalizar compra </button>
+
+            <!--  Executa a função responsável por zerar o carrinho  -->
+
+            <button class="secundario" onclick="limparCarrinho()"> Limpar Carrinho </button>
+
+            <!--  RODAPÉ: informação complementares do site  -->
+
+            <footer> Projeto para aplicar os conhecimentos da UC2 </footer>
+
+            <!--  Colocar a chamada do js aqui  -->
+
+            <script src="script.js"></script>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

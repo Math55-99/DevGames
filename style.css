@@ -1,0 +1,183 @@
+/*  Folha de Estilo  */
+
+/*  CSS (Cascading Style Sgeets)  |  (Folha de Estilo em Cascata)  */
+
+/*  1. Configurações Gerais  */
+
+/*  O seletor universal (*) aplica estilos a todos os elementos.  */
+
+* {
+    /*  Inclui o preenchimento e as bordas no tamanho de elemento  */
+
+    box-sizing: border-box;
+    margin: 0;  /*  Remove a margem padrão  */
+    padding: 0;
+}
+
+/*  Define a aparência geral da página  */
+
+body {
+    font-family: 'Times New Roman', Times, serif;  /*  Define a fonte  */
+    background: #4d0a0a;  /*  Cor do fundo da página  */
+    color: #fefefe;  /*  Cor da fonte  */ 
+    background-attachment: fixed;
+    background-image:  linear-gradient(#00000033, #000000bf), url(Imagens/shadow_of_the_colossus_4-37976754.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    line-height: 1.6;
+}
+
+/*  2. Cabeçalho (Header)  */
+
+header {
+    background: #000000;  /*  Cor de fundo do cabeçalho  */
+    text-align: center;  /*  Centraliza os textos  */
+    padding: 10px 16px;  /*  Espaçamento  */
+}
+
+/*  Conteúdo Principal (Main)  */
+
+main {
+    max-width: 1000px;  /*  Define a largura máxima do conteúdo  */
+    margin: auto;  /*  Centraliza o conteúdo horizontalmente  */
+    padding: 20px; /*  Adiciona o espaçamento interno  */ 
+}
+
+/*  4. Catálogo de Jogos - CSS GRID  */
+
+/*  O CSS Grid permite organizar elementos em linhas e colunas. Neste projeto, os produtos serão distribuídos em três colunas de tamanho iguais.  */
+
+.catalogo {
+    display: grid;  /*  Ativa o CSS grid.  */
+    grid-template-columns: repeat(3, 1fr);  /*  Cria três colunas iguais  */
+    gap: 16px;  /*  Espaços entre os produtos  */
+}
+
+/*  5.  Cards dos produtos e carrinho  */
+
+/*  Podemos utilizar uma vírgula para aplicar as mesmas propriedades CSS a diferente seletor  */
+
+.produto,
+.carrinho {
+    background: #0f041d;  /*  Cor de fundo dos cards  */
+    border-radius: 12px;  /*  Arredonda os cantos  */
+    padding: 16px;  /*  Espaçamento interno  */
+}
+
+/*  Configurações das imagens dos jogos  */
+
+.produto img {
+    width: 100%;  /*  Ocupa toda a largura disponível  */
+    max-height: 260px; /*  Limita a altura da imagem  */
+    object-fit: contain;  /*  Preserva a proporção sem cortar a imagem  */
+}
+
+/*  6. Preços e valor total  */
+
+.preço,
+.total {
+    color: #00ffff;  /*  Destaca os valores em azul  */
+    font-size: 1.3rem;  /*  Aumenta o tamanho do texto  */
+    font-weight: bold;  /*  Aplica negrito  */
+}
+
+/*  7. Controle de quantidade - FLEXBOX  */
+
+.quantidade {
+    display: flex;  /*  Ativa o flexbox - Deixa flexível  */
+    align-items: center;  /*  Alinhamento central  */
+    justify-content: space-between;  /*  Distribui os itens horizontalmente  */
+    gap: 12px;  /*  Define os espaços entre os elementos  */
+}
+
+/*  8. Estilização dos botões  */
+
+button {
+    background: #0f2172;  /*  Cor de fundo do botão  */
+    columns: #212121;  /*  Cor do texto  */
+    border: 0;  /*  Remove a borda padrão  */
+    border-radius: 6px;  /*  Arredonda os cantos  */
+    padding: 12px;  /*  Espaçamento interno  */
+    cursor: pointer;  /*  Transforma cursor em mão  */
+    font-size: 1rem;  /*  Define o tamanho do texto  */
+}
+
+/*  A pseudoclasse :hover aplica um estilo quando o usuário posiciona o mouse sobre o elemento  */
+
+button:hover {
+    background: #2546db;  /*  Quando passar o mouse no botão muda a cor  */
+}
+
+/*  Estilo para botão secundário  */
+
+.secundario {
+    background: #0a5187;
+}
+
+/*  9. Acessibilidade e navegação  */
+
+/*  A pseudoclasse :focus-visible destaca oa elementos que recebem foco visível, especialmente durante a navegação utilizando a tecla TAB  */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #b10000;  /*  Adiciona um contorno amarelo  */
+}
+
+/*  10. Carrinho de compras  */
+
+.carrinho { 
+    margin-top: 24px;  /*  Cria um espaço entre catálogo e carrinho  */
+}
+
+/*  11. Formulários  */
+
+/*  Estilização dos rótulos dos campos  */
+
+label {
+    display: block;  /*  Faz o rótulo ocupar uma linha própria  */
+    margin-top: 16px;  /*  Espaçamento superior  */
+    margin-bottom: 6px;  /*  Espaçamento inferior  */
+}
+
+/*  input -> Campo de entrada de dados / select -> Campo de seleção de opções  */
+
+input,
+select {
+    width: 30.5%;  /*  Ocupa toda a largura disponível  */
+    padding: 10px;  /*  Espaçamento interno  */
+    border-radius: 6px;  /*  Arredonda os cantos  */
+    border: 1px solid #aaa;  /*  Adiciona uma borda cinza  */
+    font-size: 1rem;  /*  Define o tamanho do texto  */
+}
+
+/*  Rodapé  */
+
+footer {
+    text-align: center;  /*  Centraliza o texto do rodapé  */
+    padding: 20px;  /*  Adiciona espaçamento interno  */
+    color: #ffffff;  /*  Define cor do texto  */
+}
+
+/*  12. Responsividade - MEDIA QUERIES
+
+/*  As Media Queries permitem adaptar o layout de acordo com o tamanho da tela do dispositivo / Computadores: 3 colunas / Celulares: 1 coluna  */
+
+/*  Telas com largura de até 700 pixels  */
+
+@media(max-width: 700px) {
+    .catalogo {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+/*  Telas com largura de até 400 pixels  */
+
+@media(max-width: 400px) {
+    .catalogo {
+        grid-template-columns: 1fr;
+    }
+}
